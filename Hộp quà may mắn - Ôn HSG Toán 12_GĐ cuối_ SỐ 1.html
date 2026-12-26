@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hộp quà may mắn - Ôn HSG Toán 12</title>
+<meta name="claude:search" content="Trò chơi mở hộp quà may mắn ôn thi học sinh giỏi Toán lớp 12. Người chơi mở 10 hộp quà xếp ngẫu nhiên, mỗi hộp có một bài toán 2 điểm, làm trong 120 phút rồi nộp bài. Khi xong cả 10 câu, trang chấm điểm và hiện lời giải chi tiết kèm hình vẽ. Nền vàng, hộp quà nhiều màu trên kệ, có đồ chơi bật ra. Math quiz, gift box game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Be+Vietnam+Pro:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffcf33,#3b0c2c);--ink:light-dark(#35103a,#ffeef6);--card:light-dark(#fff,#24081c);--soft:light-dark(#fff3c4,#4d1a3c);--hot:light-dark(#d3134f,#ff6d9c);--onhot:light-dark(#fff,#2a0618);--ok:light-dark(#0b7a4b,#58dba0);--blue:light-dark(#1b55c9,#8fb6ff);--line:light-dark(#35103a33,#ffeef633);--wood:light-dark(#a9521f,#7d3a55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.num{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.15;margin:0}
+.wrap{max-width:1160px;margin:auto;padding:0 16px}
+button{font-weight:700;font-size:18px;min-height:46px;padding:8px 20px;border-radius:14px;border:0;background:var(--hot);color:var(--onhot);cursor:pointer}
+button.alt{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+input{font:600 18px "Be Vietnam Pro",sans-serif;min-height:48px;padding:8px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);width:100%}
+.katex{font-size:1.1em}.katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#start{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:center;min-height:min(100vh,760px);padding-block:28px}
+#start h1{font-size:clamp(36px,6vw,52px);line-height:1.05}
+#start ul{padding:0;margin:18px 0;list-style:none;display:grid;gap:8px}
+#start li{display:flex;gap:12px;align-items:baseline}
+#start li b{font:700 22px "Baloo 2",sans-serif;color:var(--hot);flex:none;width:92px}
+#start label{font-weight:600;display:block;margin-bottom:6px}
+#start form{display:flex;gap:10px;flex-wrap:wrap}#start form input{flex:1 1 200px}
+#hero svg{width:100%;max-height:560px}
+@media(max-width:720px){#start{grid-template-columns:minmax(0,1fr)}#hero{order:-1}#hero svg{max-height:240px}}
+</style>
+<main class="wrap" id="start">
+  <div>
+    <h1>Hộp quà may mắn</h1>
+    <p style="font-size:18px;margin:8px 0 0">Đề ôn học sinh giỏi Toán lớp 12, giai đoạn cuối, số 1</p>
+    <ul>
+      <li><b>10 hộp</b><span>Mỗi hộp giấu một bài toán và một món đồ chơi. Vị trí các bài được xáo ngẫu nhiên.</span></li>
+      <li><b>2 điểm</b><span>cho mỗi câu đúng, tối đa 20 điểm.</span></li>
+      <li><b>120 phút</b><span>Đồng hồ chạy liên tục, kể cả khi đóng trang. Hết giờ thì bài tự nộp.</span></li>
+      <li><b>Lời giải</b><span>chỉ hiện sau khi làm xong cả 10 câu và nộp bài.</span></li>
+    </ul>
+    <form id="fStart">
+      <label for="who" style="flex-basis:100%;margin:0">Tên của em (không bắt buộc)</label>
+      <input id="who" autocomplete="off" maxlength="40">
+      <button>Bắt đầu mở quà</button>
+    </form>
+  </div>
+  <div id="hero" aria-hidden="true"></div>
+</main>
+
+<style>
+#bar{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+#bar .wrap{display:flex;align-items:center;gap:6px 24px;flex-wrap:wrap;padding-block:8px}
+#bar h1{font-size:22px;flex:1 1 auto}
+.clock{font:700 34px/1 "Baloo 2",sans-serif;font-variant-numeric:tabular-nums}
+.late{color:light-dark(#ff9dbb,#b3003c)}
+#shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 0;padding-block:28px 8px}
+.box{background:none;color:var(--ink);padding:0;min-height:0;border-radius:10px;display:flex;flex-direction:column;align-items:center}
+.box svg{width:82%;max-width:180px;display:block;overflow:visible}
+.box .plank{align-self:stretch;height:12px;background:var(--wood);margin-top:-2px}
+.box b{font-size:19px;margin-top:8px}.box small{font:600 14px "Be Vietnam Pro",sans-serif;min-height:22px}
+.box small.done{color:var(--ok)}.box small.mid{color:var(--hot)}
+.lid{transition:transform .55s cubic-bezier(.3,1.6,.5,1);transform-origin:104px 60px;transform-box:view-box}
+.toy{transition:transform .6s .12s cubic-bezier(.3,1.6,.5,1);transform:translateY(58px)}
+.open .lid{transform:rotate(80deg) scale(.78)}.open .toy{transform:none}
+.box:not(.open):hover svg{animation:wob .5s}@keyframes wob{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+#foot{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap;padding-block:20px 48px}
+#foot p{margin:0;flex:1 1 240px;font-weight:600}
+@media(max-width:760px){#shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.box svg{width:66%}}
+</style>
+<div id="game" hidden>
+  <header id="bar"><div class="wrap"><h1>Hộp quà may mắn</h1><span class="num" id="prog" style="font-size:20px"></span><span class="clock" role="timer" aria-label="Thời gian còn lại"></span></div></header>
+  <main class="wrap">
+    <div id="shelf"></div>
+    <div id="foot"><p id="tip"></p><button class="alt" id="rand">Bốc ngẫu nhiên một hộp</button><button id="send">Nộp bài và xem lời giải</button></div>
+  </main>
+</div>
+
+<style>
+dialog{border:0;padding:0;border-radius:22px;background:var(--card);color:var(--ink);width:min(780px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#35103acc}
+.dh{display:flex;align-items:center;gap:14px;padding:10px 12px 10px 22px;background:var(--soft)}
+.dh h2{flex:1;font-size:24px}.dh .clock{font-size:24px}.dh .late{color:var(--hot)}
+.db{padding:16px 22px;overflow:auto}.db p{margin:0 0 10px}
+.df{padding:14px 22px 18px;border-top:1px solid var(--line);display:grid;gap:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row input{flex:1 1 130px}.row .k{padding:0;width:48px;flex:none}
+#msg{min-height:24px;font-size:15px;margin:0}#msg.bad{color:var(--hot);font-weight:600}
+.fig{display:block;width:100%;max-width:520px;margin:12px auto;color:var(--ink);font:italic 17px "Times New Roman",serif}
+#dq .fig{max-height:max(240px,42vh)}
+.fig text{fill:currentColor;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.fig .u{font-style:normal;font-family:"Be Vietnam Pro",sans-serif;font-size:14px}
+figure{margin:0}figcaption{text-align:center;font-size:14px;margin-bottom:12px}
+@media(max-width:600px){.fig{font-size:20px}.fig .u{font-size:17px}.katex-display{font-size:.86em}dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}.db,.df{padding-inline:16px}.dh{padding-left:16px;gap:10px}.dh h2{font-size:19px}.dh button{padding-inline:12px}#ask{height:auto;margin:auto;width:calc(100vw - 24px);border-radius:22px}}
+</style>
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dh"><h2 id="dt"></h2><span class="clock"></span><button class="alt" id="shut">Đóng</button></div>
+  <div class="db" id="dq"></div>
+  <form class="df" id="fAns">
+    <label for="ans" style="font-weight:600">Đáp án của em</label>
+    <div class="row"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="alt k" data-k="/" aria-label="Chèn dấu phân số">/</button><button type="button" class="alt k" data-k="√" aria-label="Chèn dấu căn">√</button><button type="button" class="alt k" data-k="; " aria-label="Chèn dấu chấm phẩy">;</button></div>
+    <p id="msg" role="status"></p>
+    <div class="row"><button>Lưu đáp án</button><button type="button" class="alt" id="skip">Để trống câu này</button></div>
+  </form>
+</dialog>
+<dialog id="ask"><div class="db"><h2 id="askT" style="font-size:26px;margin:6px 0 8px"></h2><p id="askP"></p><div class="row"><button id="askY"></button><button class="alt" id="askN">Quay lại</button></div></div></dialog>
+
+<style>
+#res header{display:grid;grid-template-columns:auto 1fr;gap:12px 36px;align-items:center;padding-block:32px 24px}
+#score{font:700 clamp(72px,14vw,128px)/.9 "Baloo 2",sans-serif;color:var(--hot)}#score small{font-size:.38em;color:var(--ink)}
+#res header h1{font-size:clamp(30px,4.5vw,42px)}#res header p{margin:8px 0 0}
+#chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding-bottom:28px}
+#chips a{background:var(--card);color:var(--ink);text-decoration:none;border-radius:14px;padding:10px 12px;font-weight:600;display:block}
+#chips span{display:block;font-size:14px}.y{color:var(--ok)}.n{color:var(--hot)}
+.sol{background:var(--card);border-radius:22px;padding:22px clamp(16px,4vw,40px) 26px;margin-bottom:18px;scroll-margin-top:12px}
+.sol>h2{font-size:30px;margin-bottom:10px}.sol>*{max-width:760px;margin-inline:auto}
+.cmp{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:14px;margin:14px 0 20px}.cmp div{padding:12px 16px}.cmp div>span{display:block;font-size:14px}.cmp b{font-size:19px;overflow-wrap:anywhere}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 48px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--hot);color:var(--onhot);font:700 18px/33px "Baloo 2",sans-serif;text-align:center}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:36px;bottom:6px;width:2px;background:var(--line)}
+.steps h3{font-size:20px;padding-top:3px;margin-bottom:4px}.steps p{margin:0 0 8px}
+.fin{background:var(--soft);border-radius:14px;padding:12px 16px;font-weight:600}
+@media(max-width:600px){#res header{grid-template-columns:minmax(0,1fr)}#chips{grid-template-columns:1fr 1fr}.steps li{padding-left:0}.steps li::before{position:static;display:inline-block;margin-right:8px}.steps h3{display:inline;line-height:1.5}.steps h3+*{margin-top:6px}.steps li::after{display:none}}
+</style>
+<main class="wrap" id="res" hidden>
+  <header><div id="score"></div><div><h1 id="rT"></h1><p id="rP"></p></div></header>
+  <nav id="chips" aria-label="Kết quả từng câu"></nav>
+  <div id="sols"></div>
+  <p style="padding-bottom:40px"><button id="again">Chơi lại từ đầu</button></p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),R=String.raw;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+// Đổi $...$ và $$...$$ thành công thức
+const tx=s=>s.replace(/\$\$([^$]+)\$\$|\$([^$]+)\$/g,(_,d,i)=>window.katex?katex.renderToString(d||i,{displayMode:!!d,throwOnError:false}):esc(d||i));
+
+/* ===== HÌNH VẼ ===== */
+const svg=(w,h,b,alt,cap)=>`<figure><svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${alt}">${b}</svg>${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
+const L=(a,b,o='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="currentColor" stroke-width="2" ${o}/>`;
+const D='stroke-dasharray="6 5"',HOT='style="stroke:var(--hot)"',BLU='style="stroke:var(--blue)"';
+const T=(p,s,dx=8,dy=-8,o='')=>`<text x="${p[0]+dx}" y="${p[1]+dy}" ${o}>${s}</text>`;
+const dot=(p,c='currentColor')=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" style="fill:${c}"/>`;
+const poly=(ps,o)=>`<polygon points="${ps.map(p=>p.join()).join(' ')}" ${o}/>`;
+// Hệ trục đúng tỉ lệ
+const plane=(x0,x1,y0,y1,w=480)=>{const s=w/(x1-x0),h=(y1-y0)*s,P=(x,y)=>[(x-x0)*s,(y1-y)*s];
+  const curve=(f,a,b,o)=>{let d='';for(let i=0;i<=200;i++){const x=a+(b-a)*i/200,p=P(x,f(x));d+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}return `<path d="${d}" fill="none" stroke-width="2.6" ${o}/>`};
+  const ax=`<g opacity=".75">${L(P(x0,0),P(x1,0),'stroke-width="1.4"')}${L(P(0,y0),P(0,y1),'stroke-width="1.4"')}</g>`+T(P(x1,0),'x',-14,-8)+T(P(0,y1),'y',8,16)+T(P(0,0),'O',-17,17);
+  const tick=(x,y,t)=>{const p=P(x,y);return L(x?[p[0],p[1]-4]:[p[0]-4,p[1]],x?[p[0],p[1]+4]:[p[0]+4,p[1]])+T(p,t??String(x||y).replace('-','−'),x?-4:9,x?20:5,'class="u"')};
+  return{s,w,h,P,curve,ax,tick}};
+const f2=x=>x*x/(x-1),r2=Math.SQRT1_2;
+const fig2=()=>{const g=plane(-4,6,-4,7,440);return svg(g.w,g.h,g.ax+[-2,2,4].map(x=>g.tick(x,0)).join('')+[-2,2,4].map(y=>g.tick(0,y)).join('')+L(g.P(1,-4),g.P(1,7),D+' opacity=".5"')+g.curve(f2,-4,.84,HOT)+g.curve(f2,1.18,6,HOT)+L(g.P(-3,-4),g.P(6,5),BLU)+T(g.P(4,3),'y = x − 1',14,14)+T(g.P(3,4.5),'(C)',-6,-14),'Đồ thị hàm số y = x bình phương chia (x − 1) và đường thẳng y = x − 1','Đồ thị (C) của hàm số và đường thẳng y = x − 1')};
+const fig2s=()=>{const g=plane(-3,3,-3.4,1.6,460),A=g.P(r2,-r2-1),B=g.P(-r2,r2-1),I=g.P(0,-1);return svg(g.w,g.h,g.ax+[-2,2].map(x=>g.tick(x,0)).join('')+g.curve(f2,-3,.8,HOT)+L(g.P(-2.4,-3.4),g.P(2.6,1.6),BLU)+L(g.P(-2.6,1.6),g.P(2.4,-3.4),D)+L(A,B,'stroke-width="4"')+dot(A)+dot(B)+dot(I)+T(A,'A',12,4)+T(B,'B',2,-12)+T(I,'I',12,5)+T(g.P(1.7,.7),'y = x − 1',14,10)+T(g.P(1.6,-2.6),'y = −x − 1',12,-2)+T(g.P(-2,-4/3),'(C)',-10,30),'Hai điểm A và B đối xứng qua đường thẳng y = x − 1','A, B đối xứng nhau qua đường thẳng y = x − 1, trung điểm I(0; −1)')};
+// Bảng xét dấu
+const sign=(xs,alt)=>{const n=xs.length,X=i=>125+i*68;let b=L([0,44],[480,44],'stroke-width="1.5"')+L([84,0],[84,90],'stroke-width="1.5"')+T([0,0],'x',34,29)+T([0,0],"f ′(x)",20,74);
+  xs.forEach((x,i)=>{b+=T([X(i),0],x,0,29,'text-anchor="middle"');if(i&&i<n-1)b+=T([X(i),0],'0',0,74,'text-anchor="middle" class="u"');if(i<n-1)b+=T([X(i)+34,0],i%2?'−':'+',0,74,`text-anchor="middle" class="u" ${i%2?'style="fill:var(--hot);font-weight:600;font-size:20px"':'style="font-size:20px"'}`)});return svg(480,92,b,alt)};
+const sb=(a,b)=>`${a}<tspan dy="5" font-size="12">${b}</tspan>`;
+const fig5=()=>svg(480,190,L([0,44],[480,44],'stroke-width="1.5"')+L([84,0],[84,190],'stroke-width="1.5"')+T([0,0],'x',34,29)+T([0,0],'f (x)',24,122)+T([120,0],'2',0,29)+T([200,0],sb('x','0'),-8,29)+T([440,0],'8',0,29)+L([198,44],[198,190],'stroke-width="1.5"')+L([203,44],[203,190],'stroke-width="1.5"')+T([216,0],'+∞',0,76)+L([260,82],[402,150],BLU)+poly([[412,155],[397,154],[403,142]],'style="fill:var(--blue)"')+T([420,0],'f (8)',0,176),'Bảng biến thiên: f giảm từ dương vô cùng tại x0 xuống f(8)');
+// Hai rổ bóng
+const basket=(x,w,balls)=>balls.map(([a,b,c])=>`<circle cx="${x+a}" cy="${b}" r="13" style="fill:${c};stroke:var(--card);stroke-width:2"/>`).join('')+`<path d="M${x} 92H${x+w}L${x+w-22} 172H${x+22}Z" style="fill:#c07a35"/><rect x="${x-7}" y="84" width="${w+14}" height="16" rx="8" style="fill:#8f521b"/>`+[110,130,150].map(y=>`<path d="M${x+(y-92)*.275+6} ${y}H${x+w-(y-92)*.275-6}" style="stroke:#8f521b" stroke-width="4" stroke-dasharray="14 8"/>`).join('');
+const RED='#e02c3f',GRN='#1f9d57';
+const fig4=()=>svg(480,205,basket(30,180,[[35,72,RED],[62,60,GRN],[90,68,RED],[118,58,RED],[146,72,GRN],[78,42,GRN],[104,38,RED]])+basket(285,150,[[32,72,GRN],[60,62,RED],[88,70,GRN],[116,70,RED],[74,42,GRN]])+T([120,0],'Rổ 1',0,197,'class="u" text-anchor="middle"')+T([360,0],'Rổ 2',0,197,'class="u" text-anchor="middle"'),'Hai rổ bóng, rổ nào cũng có cả bóng đỏ và bóng xanh','Hình minh họa: tổng số bóng của hai rổ là 24, rổ nào cũng có cả hai màu');
+const fig4s=()=>{let b='';[[12,3],[6,6],[9,4]].forEach(([x,y],r)=>{const cy=34+r*62;b+=T([0,cy],'TH'+(r+1),0,5,'class="u"');[[15,x,52],[9,y,336]].forEach(([n,d,sx])=>{for(let i=0;i<n;i++)b+=`<circle cx="${sx+i*(n>9?17.5:15.5)}" cy="${cy}" r="7" style="fill:${i<d?RED:'none'};stroke:${i<d?RED:GRN};stroke-width:2.5"/>`;b+=T([sx-6,cy],`${d} đỏ, ${n-d} xanh`,0,26,'class="u" style="font-size:13px"')})});return svg(480,190,b,'Ba trường hợp phân bố bóng','Rổ 15 bóng (trái) và rổ 9 bóng (phải). Chấm đặc là bóng đỏ, vòng rỗng là bóng xanh')};
+// Câu 6: chiếu vuông góc đúng tọa độ
+const fig6=full=>{const e=.349,q=Math.SQRT1_2,s=42,P=(x,y,z)=>{x-=1;y-=2;z-=2;return[145+s*(x*q-y*q),232-s*(Math.sin(e)*q*(x+y)+Math.cos(e)*z)]};
+  const I=P(1,2,2),M=P(4,-4,2),N=P(6,0,6),H=P(5,-2,4),E=P(-1,4,1),E1=P(3,0,3),r=3*s,k=r*Math.sin(e);
+  let b=`<circle cx="${I[0]}" cy="${I[1]}" r="${r}" stroke="currentColor" stroke-width="2" style="fill:var(--soft)"/><path d="M${I[0]-r} ${I[1]}A${r} ${k} 0 0 1 ${I[0]+r} ${I[1]}" fill="none" stroke="currentColor" ${D}/><path d="M${I[0]-r} ${I[1]}A${r} ${k} 0 0 0 ${I[0]+r} ${I[1]}" fill="none" stroke="currentColor"/>`;
+  if(full)b+=L(E,E1,D)+L(E1,H)+L(E,M,HOT)+L(E,N,HOT)+L(M,N)+dot(H)+dot(E1)+dot(E,'var(--hot)')+T(H,'H',12,6)+T(E1,'E′',4,24)+T(E,'E(−1; 4; 1)',-8,28);
+  else{const a=[I[0]+r*Math.cos(2.3),I[1]-r*Math.sin(2.3)];b+=L(I,a,D)+T([(I[0]+a[0])/2,(I[1]+a[1])/2],'R = 3',4,-2)}
+  b+=dot(I)+dot(M,'var(--blue)')+dot(N,'var(--blue)')+T(I,'I',4,-10)+T(M,full?'M':'M(4; −4; 2)',full?10:-40,full?18:26)+T(N,full?'N':'N(6; 0; 6)',full?10:-40,-12);if(!full)b+=T(I,'(1; 2; 2)',14,-10);
+  return svg(470,375,b,'Mặt cầu tâm I bán kính 3 và hai điểm M, N nằm ngoài',full?'E là điểm xa H nhất trên mặt cầu; E′ là giao điểm còn lại, gần H nhất':'Mặt cầu tâm I là ranh giới vùng phủ sóng, M và N nằm ngoài vùng phủ sóng')};
+const f7=x=>(2*x-1)/(x+1);
+const fig7=full=>{const g=plane(-8,5,-3,8,470),I=g.P(-1,2),x=-1-Math.sqrt(3),A=g.P(-1,(2*x-4)/(x+1)),B=g.P(2*x+1,2),M=g.P(x,f7(x)),t=u=>g.P(u,(u-x)+f7(x));
+  return svg(g.w,g.h,g.ax+[-4,2].map(v=>g.tick(v,0)).join('')+L(g.P(-1,-3),g.P(-1,8),D+' '+BLU)+L(g.P(-8,2),g.P(5,2),D+' '+BLU)+g.curve(f7,-8,-1.45,HOT)+g.curve(f7,-.42,5,HOT)+(full?L(t(-8),t(1.5))+dot(A)+dot(B)+dot(M,'var(--hot)')+T(A,'A',-20,-6)+T(B,'B',-4,24)+T(M,'M',-24,-4)+T(t(-7.4),'d',14,8):'')+dot(I)+T(I,'I',8,20)+T(g.P(-1,-3),'x = −1',-62,-10)+T(g.P(5,2),'y = 2',-52,-10)+T(g.P(-6,f7(-6)),'(C)',0,-12),'Đồ thị hàm số y = (2x − 1)/(x + 1) với hai tiệm cận',full?'Tiếp tuyến d tại M cắt tiệm cận đứng tại A, tiệm cận ngang tại B':'Đồ thị (C) với tiệm cận đứng x = −1, tiệm cận ngang y = 2')};
+const fig8=()=>{const g=plane(-5.5,9.3,-5,5.4,500),h=2*Math.sqrt(3),A=g.P(2,h),B=g.P(2,-h),M=g.P(-3,4),C=g.P(4,4),r=4*g.s,O=g.P(0,0),K=g.P(4,0),l=k=>u=>g.P(u,4+k*(u+3)),d=l((-h-4)/5),t=l(-.62);
+  return svg(g.w,g.h,`<path d="M${A}A${r} ${r} 0 1 1 ${B}A${r} ${r} 0 0 0 ${A}Z" style="fill:var(--blue);opacity:.25"/>`+g.ax+g.tick(2,0)+T(g.P(4,0),'4',-14,20,'class="u"')+T(g.P(8,0),'8',6,20,'class="u"')+`<circle cx="${O[0]}" cy="${O[1]}" r="${r}" fill="none" stroke-width="2" style="stroke:var(--ok)"/><circle cx="${K[0]}" cy="${K[1]}" r="${r}" fill="none" stroke-width="2" ${BLU}/>`+L(d(-3.7),d(2.9))+L(g.P(-5.5,4),g.P(9.3,4))+L(t(-4.6),t(9.3),D+' '+HOT)+dot(A)+dot(B)+dot(M)+dot(C)+T(A,'A',-4,24)+T(B,'B',-24,2)+T(M,'M(−3; 4)',-14,-12)+T(C,'C(4; 4)',-18,-12)+T(d(2.9),sb('d','1'),8,2)+T(g.P(9.3,4),sb('d','2'),-24,-10)+T(t(8.4),'Δ',4,-12)+T(g.P(-3.9,-2),sb('(C','1')+'<tspan dy="-5">)</tspan>',4,0)+T(g.P(6.4,-3.6),sb('(C','2')+'<tspan dy="-5">)</tspan>',10,24),'Miền nghiệm hình lưỡi liềm và đường thẳng Delta quay quanh M','Miền tô đậm là tập hợp các điểm (x; y); Δ luôn đi qua M(−3; 4)')};
+// Câu 9: tọa độ thật, phép chiếu song song
+const fig9=mode=>{const s=mode>1?108:135,a=.2,e=.36,h=Math.sqrt(23/3),A=[0,0,0],C=[2,0,0],B=[1,-Math.sqrt(3),0],S=[1,-1/Math.sqrt(3),h];
+  const m=(p,q,t)=>p.map((v,i)=>v+(q[i]-v)*t),add=(p,q,t=1)=>p.map((v,i)=>v+q[i]*t);
+  const ox=mode>1?100:120,oy=mode>1?330:352,P=p=>{const X=p[0]*Math.cos(a)-p[1]*Math.sin(a),Y=p[0]*Math.sin(a)+p[1]*Math.cos(a);return[ox+s*X,oy-s*(p[2]*Math.cos(e)+Y*Math.sin(e))]};
+  const o={A,B,C,S,M:m(A,B,.6),E:m(A,C,.6)};o.D=m(B,S,.4);o.F=m(C,S,.4);o.G=add(S,B);o.H=add(S,C);o.P=m(S,o.G,.6);o.T=m(S,o.H,.6);
+  const p={};for(const k in o)p[k]=P(o[k]);const l=(x,o)=>L(p[x[0]],p[x[1]],o),off={A:[-22,6],B:[-6,26],C:[12,8],S:[-20,-6],M:[-24,14],E:[4,22],D:[-24,2],F:[12,-6],G:[10,20],H:[10,0],P:[4,-12],T:[-4,-12]};
+  let b='',ks='SABC';
+  if(mode)b+=poly([p.M,p.D,p.F,p.E],'style="fill:var(--hot);opacity:.22"');
+  if(mode<2)b+=l('SA')+l('AB')+l('BC')+l('SB')+l('SC')+l('AC',D);
+  if(mode==1)b+=l('MD',HOT)+l('DF',HOT)+l('ME',D+HOT)+l('EF',D+HOT),ks+='MEDF';
+  if(!mode)ks+='M';
+  if(mode==2)b+=['SA','AB','BC','SB','SG','GH','SH','BG','CH'].map(x=>l(x)).join('')+l('SC',D)+l('AC',D)+l('MD',HOT)+l('DP',BLU)+l('PT',BLU)+l('ME',D+HOT)+l('EF',D+HOT)+l('DF',D+HOT)+l('FT',D+BLU),ks+='MEDFGHPT';
+  for(const k of ks)b+=dot(p[k])+T(p[k],k,...off[k]);
+  return svg(520-(mode<2)*40,mode>1?435:464,b,'Hình chóp đều S.ABC',['Hình chóp đều S.ABC, M thuộc cạnh AB','Thiết diện (H) là tứ giác MDFE','Lăng trụ ABC.SGH chứa khối chóp S.ABC'][mode])};
+const fig10=()=>{const n=[[30,110],[170,55],[170,165],[330,28],[330,82],[330,138],[330,192]],c=(i,t,o='')=>T(n[i],t,8,6,o);
+  return svg(480,220,L([44,104],[164,55],HOT)+L([44,116],[164,165])+L([200,50],[324,28],HOT)+L([200,60],[324,82])+L([200,160],[324,138],BLU)+L([200,170],[324,192])+T([92,72],'0,02',-8,-4,'class="u"')+T([92,150],'0,98',-8,8,'class="u"')+T([240,36],'0,812',0,-4,'class="u"')+T([240,72],'0,188',6,18,'class="u"')+T([240,148],'0,016',0,-6,'class="u"')+T([240,184],'0,984',0,12,'class="u"')+dot([38,110])+c(1,'B')+c(2,'B̅')+c(3,'A: 0,01624','style="fill:var(--hot)"')+c(4,'A̅')+c(5,'A: 0,01568','style="fill:var(--blue)"')+c(6,'A̅'),'Sơ đồ cây xác suất','Sơ đồ cây: hai nhánh dẫn tới A (dương tính)')};
+
+/* ===== ĐỀ, ĐÁP SỐ, LỜI GIẢI (theo file đề) ===== */
+const Q=[
+{q:R`<p>Cho hai cấp số cộng $(u_n)$ và $(v_n)$ có tổng của $n$ số hạng đầu tiên lần lượt là $S_n,\,S'_n$. Biết $\dfrac{S_n}{S'_n}=\dfrac{7n+1}{4n+27}$ với mọi $n\in\mathbb N^*$. Tính $\dfrac{u_{11}}{v_{11}}$.</p>`,
+ a:[4/3],e:.004,s:R`$\dfrac43$`,
+ l:[['Vì sao chọn n = 21?',R`<p>Gọi $d,\,d'$ là công sai của $(u_n),\,(v_n)$. Số hạng $u_{11}=u_1+10d$ đứng chính giữa 21 số hạng đầu, nên ta xét tổng $S_{21}$.</p>`],
+ ['Tính tỉ số tổng từ giả thiết',R`$$\frac{S_{21}}{S'_{21}}=\frac{7\cdot21+1}{4\cdot21+27}=\frac{148}{111}=\frac43$$`],
+ ['Đưa tỉ số tổng về tỉ số hai số hạng',R`<p>Ta có $S_{21}=\dfrac{21(2u_1+20d)}2$, tương tự với $S'_{21}$. Do đó</p>$$\frac{S_{21}}{S'_{21}}=\frac{2u_1+20d}{2v_1+20d'}=\frac{u_1+10d}{v_1+10d'}=\frac{u_{11}}{v_{11}}=\frac43$$`]]},
+{q:R`<p>Gọi $A,B$ là hai điểm phân biệt thuộc đồ thị hàm số $y=\dfrac{x^2}{x-1}$ và đối xứng với nhau qua đường thẳng $y=x-1$. Độ dài đoạn thẳng $AB$ bằng bao nhiêu?</p>`,g:fig2,
+ a:[2],s:R`$AB=2$`,
+ l:[['Hiểu điều kiện đối xứng',R`<p>$A,B$ đối xứng qua đường thẳng $y=x-1$ nghĩa là $AB$ vuông góc với đường thẳng đó và trung điểm $I$ của $AB$ thuộc đường thẳng đó.</p><p>Đường thẳng vuông góc với $y=x-1$ có dạng $y=-x+m$.</p>`],
+ ['Phương trình hoành độ giao điểm',R`$$\frac{x^2}{x-1}=-x+m\Leftrightarrow 2x^2-(m+1)x+m=0\quad(1)$$<p>$A,B$ tồn tại khi $(1)$ có 2 nghiệm phân biệt khác 1:</p>$$\begin{cases}\Delta=m^2-6m+1>0\\2-(m+1)+m\ne0\end{cases}\Leftrightarrow\left[\begin{array}{l}m<3-2\sqrt2\\m>3+2\sqrt2\end{array}\right.$$`],
+ ['Tìm m từ trung điểm I',R`$$x_I=\frac{x_A+x_B}2=\frac{m+1}4,\qquad y_I=-x_I+m=\frac{3m-1}4$$<p>$I$ thuộc đường thẳng $y=x-1$ nên</p>$$\frac{3m-1}4=\frac{m+1}4-1\Leftrightarrow m=-1$$<p>Giá trị này thỏa mãn $m<3-2\sqrt2$.</p>`],
+ ['Tìm A, B và tính AB',R`<p>Với $m=-1$, phương trình $(1)$ trở thành $2x^2-1=0\Leftrightarrow x=\pm\dfrac{\sqrt2}2$. Vậy</p>$$A\left(\tfrac{\sqrt2}2;-\tfrac{\sqrt2}2-1\right),\quad B\left(-\tfrac{\sqrt2}2;\tfrac{\sqrt2}2-1\right)$$$$AB=\sqrt{(\sqrt2)^2+(\sqrt2)^2}=2$$`,fig2s]]},
+{q:R`<p>Xét hàm số $f(x)=\dfrac15x^5+\dfrac{m-6}4x^4-(2m+1)x^3+9x^2+2026$ với $m$ là tham số. Tính tích các giá trị của tham số $m$ sao cho tổng độ dài của các khoảng nghịch biến của hàm số $f(x)$ trên $(-\infty;+\infty)$ là $2$. <i>(Kết quả làm tròn đến hàng phần 10)</i></p>`,
+ a:[8*Math.sqrt(13)],e:.05,s:R`$28{,}8$`,
+ l:[['Tính và phân tích đạo hàm',R`$$f'(x)=x^4+(m-6)x^3-3(2m+1)x^2+18x$$$$=x(x-6)(x^2+mx-3)$$<p>Khi đó $f'(x)=0\Leftrightarrow x=0,\;x=6,\;x^2+mx-3=0$.</p>`],
+ ['Hai nghiệm trái dấu',R`<p>Phương trình $x^2+mx-3=0$ có tích hai nghiệm bằng $-3<0$ nên luôn có hai nghiệm trái dấu $x_1<0<x_2$, thỏa mãn $x_1+x_2=-m$ và $x_1x_2=-3$. Ta so sánh $x_2$ với 6.</p>`],
+ ['Trường hợp 1: x₂ = 6',R`<p>Thay $x=6$: $36+6m-3=0\Rightarrow m=-\dfrac{11}2$, khi đó $x_1=-\dfrac12$. Hàm số chỉ nghịch biến trên $\left(-\dfrac12;0\right)$, có độ dài $\dfrac12\ne2$. Trường hợp này không thỏa mãn.</p>`],
+ ['Trường hợp 2: 0 < x₂ < 6',R`<p>Hàm số nghịch biến trên $(x_1;0)$ và $(x_2;6)$. Tổng độ dài hai khoảng này là</p>$$|0-x_1|+|6-x_2|=6-(x_1+x_2)=6+m$$<p>Nên $m+6=2\Leftrightarrow m=-4$. Thử lại: $x_2=2+\sqrt7<6$, <b>thỏa mãn</b>.</p>`,()=>sign(['−∞',sb('x','1'),'0',sb('x','2'),'6','+∞'],'Bảng xét dấu trường hợp 2')],
+ ['Trường hợp 3: x₂ > 6',R`<p>Hàm số nghịch biến trên $(x_1;0)$ và $(6;x_2)$. Tổng độ dài hai khoảng này là</p>$$|0-x_1|+|x_2-6|=x_2-x_1-6$$<p>Nên $x_2-x_1=8$. Bình phương hai vế:</p>$$(x_1+x_2)^2-4x_1x_2=64\Leftrightarrow m^2+12=64\Leftrightarrow m=\pm2\sqrt{13}$$<p>Với $m=2\sqrt{13}$: $x_2=4-\sqrt{13}<6$, không thỏa mãn.</p><p>Với $m=-2\sqrt{13}$: $x_2=4+\sqrt{13}>6$, <b>thỏa mãn</b>.</p>`,()=>sign(['−∞',sb('x','1'),'0','6',sb('x','2'),'+∞'],'Bảng xét dấu trường hợp 3')],
+ ['Kết luận',R`<p>Các giá trị cần tìm là $m=-4$ và $m=-2\sqrt{13}$. Tích của chúng là</p>$$(-4)\cdot(-2\sqrt{13})=8\sqrt{13}\approx28{,}8$$`]]},
+{q:R`<p>Có hai rổ bóng riêng biệt chỉ chứa hai loại bóng Đỏ và Xanh. Biết tổng số bóng của hai rổ là $24$ và rổ nào cũng chứa cả hai màu. Lấy ngẫu nhiên mỗi rổ một quả bóng thì xác suất để được cả hai quả bóng đều màu Đỏ là $\dfrac4{15}$. Hỏi xác suất để được cả hai quả đều màu Xanh có thể bằng bao nhiêu?</p>`,g:fig4,h:'Nếu có nhiều giá trị, ghi đủ tất cả và ngăn cách bằng dấu chấm phẩy ;',
+ a:[2/15,1/5,2/9],e:.0008,s:R`$\dfrac2{15}$ hoặc $\dfrac15$ hoặc $\dfrac29$`,
+ l:[['Đặt ẩn',R`<p>Gọi số bóng ở hai rổ là $a,b$ $(a,b\in\mathbb N,\;a\ge2,\;b\ge2)$, số bóng Đỏ ở hai rổ là $x,y$ $(x,y\in\mathbb N,\;1\le x<a,\;1\le y<b)$.</p><p>Xác suất cả hai quả đều Đỏ là $\dfrac{xy}{ab}=\dfrac4{15}$. Vì $\dfrac4{15}$ tối giản nên $ab$ chia hết cho 15:</p>$$\begin{cases}a+b=24&(1)\\ab=15k\;(k\in\mathbb N^*)&(2)\end{cases}$$`],
+ ['Tìm số bóng mỗi rổ',R`<p>Từ $(2)$: $a$ hoặc $b$ chia hết cho 3. Từ $(1)$: $a+b$ chia hết cho 3. Suy ra cả $a$ và $b$ đều chia hết cho 3 $(*)$.</p><p>Cũng từ $(2)$: $a$ hoặc $b$ chia hết cho 5. Kết hợp $(*)$, một trong hai số chia hết cho 15.</p><p>Kết hợp $(1)$ ta được $a=15,\;b=9$ (hoặc ngược lại).</p>`],
+ ['Tìm số bóng Đỏ',R`$$\frac{xy}{15\cdot9}=\frac4{15}\Leftrightarrow xy=36$$<p>Với $1\le x\le14$ và $1\le y\le8$, chỉ có ba khả năng: $(12;3),\;(6;6),\;(9;4)$.</p>`],
+ ['Tính xác suất hai quả đều Xanh',R`<p>Trường hợp 1, $x=12,\,y=3$: $\;\dfrac{3\cdot6}{15\cdot9}=\dfrac2{15}$</p><p>Trường hợp 2, $x=6,\,y=6$: $\;\dfrac{9\cdot3}{15\cdot9}=\dfrac15$</p><p>Trường hợp 3, $x=9,\,y=4$: $\;\dfrac{6\cdot5}{15\cdot9}=\dfrac29$</p><p>Nhận cả ba trường hợp.</p>`,fig4s]]},
+{q:R`<p>Cho phương trình $\ln(11-x)-\log\left(x^2-4x-m\right)-x+m=0$. Hỏi có tất cả bao nhiêu giá trị nguyên của tham số $m$ để phương trình đã cho có nghiệm thực $x\in[2;8]$?</p>`,
+ a:[13],s:'13 giá trị',
+ l:[['Điều kiện và hàm số cần xét',R`<p>Điều kiện: $x^2-4x-m>0\Leftrightarrow m<x^2-4x$. Trên $[2;8]$, $x^2-4x$ lớn nhất bằng 32 nên $m<32$.</p><p>Xét $f(x)=\ln(11-x)-\log(x^2-4x-m)-x+m$.</p>`],
+ ['Hàm số luôn nghịch biến',R`$$f'(x)=-\frac1{11-x}-\frac{2x-4}{(x^2-4x-m)\ln10}-1<0$$<p>Vậy $f$ nghịch biến ở mọi chỗ xác định trên $[2;8]$. Ta chỉ cần xét giá trị ở hai đầu.</p>`],
+ ['Trường hợp 1: m < −4',R`<p>Khi đó $x^2-4x-m>0$ với mọi $x\in[2;8]$. Phương trình có nghiệm thuộc $[2;8]$ khi và chỉ khi</p>$$\begin{cases}f(2)\ge0\\f(8)\le0\end{cases}\Leftrightarrow\begin{cases}2\ln3-\log(-m-4)+m-2\ge0\\\ln3-\log(-m+32)+m-8\le0\end{cases}$$<p>Với $m$ nguyên, $m\le-5$ thì $-m-4\ge1$ nên $f(2)\le2\ln3-5-2<0$. Không có $m$ thỏa mãn.</p>`],
+ ['Trường hợp 2: −4 ≤ m < 32',R`<p>Trên $[2;8]$: $x^2-4x-m>0\Leftrightarrow x>x_0$ với $x_0=2+\sqrt{m+4}$. Hàm số nghịch biến trên $(x_0;8]$.</p><p>Khi $x\to x_0^+$ thì $x^2-4x-m\to0^+$, logarit dần tới $-\infty$ nên $f(x)\to+\infty$. Còn $f(8)=\ln3-\log(-m+32)+m-8$.</p><p>Từ bảng biến thiên, phương trình có nghiệm trên $(x_0;8]$ khi và chỉ khi $f(8)\le0$.</p>`,fig5],
+ ['Đếm số giá trị m',R`<p>Đặt $g(m)=\ln3-\log(-m+32)+m-8$, đồng biến trên $[-4;32)$.</p><p>$g(8)=\ln3-\log24\approx-0{,}28<0$ và $g(9)=\ln3-\log23+1\approx0{,}74>0$.</p><p>Vậy từ $g(m)\le0$ và $m\in\mathbb Z$ suy ra $m\in\{-4;-3;\dots;7;8\}$, có <b>13 giá trị</b>.</p>`]]},
+{q:R`<p>Trong không gian $Oxyz$ (đơn vị độ dài trên các trục là kilômét), một trạm thu phát sóng điện thoại di động có đầu thu đặt tại điểm $I(1;2;2)$, biết rằng bán kính phủ sóng của trạm là $3$ km. Hai người sử dụng điện thoại lần lượt tại $M(4;-4;2)$ và $N(6;0;6)$. Gọi $E(a;b;c)$ là một điểm thuộc ranh giới vùng phủ sóng của trạm sao cho tổng khoảng cách từ $E$ đến vị trí $M$ và $N$ lớn nhất. Tính $T=a+b+c$.</p>`,g:()=>fig6(0),
+ a:[4],s:R`$T=4$`,
+ l:[['Mô tả bằng mặt cầu',R`<p>Ranh giới vùng phủ sóng là mặt cầu $(S)$ tâm $I(1;2;2)$, bán kính $R=3$. Ta có $IM=IN=3\sqrt5>R$ nên $M,N$ đều nằm ngoài $(S)$.</p><p>Gọi $H$ là trung điểm của $MN$, suy ra $H(5;-2;4)$. Theo công thức đường trung tuyến:</p>$$EH^2=\frac{EM^2+EN^2}2-\frac{MN^2}4$$`],
+ ['Chuyển tổng khoảng cách về EH',R`$$(EM+EN)^2\le2(EM^2+EN^2)=4EH^2+MN^2$$<p>Dấu bằng xảy ra khi $EM=EN$. Vì vậy $EM+EN$ lớn nhất khi $EH$ lớn nhất và $EM=EN$.</p>`],
+ ['Xác định vị trí của E',R`<p>$EH$ lớn nhất khi $E$ là giao điểm của đường thẳng $IH$ với $(S)$, nằm khác phía với $H$ so với $I$. Do $IM=IN$ nên $IH\perp MN$, mọi điểm trên $IH$ đều cách đều $M,N$, vậy $EM=EN$ cũng xảy ra.</p>`,()=>fig6(1)],
+ ['Tính tọa độ E',R`<p>Ta có $\overrightarrow{IH}=(4;-4;2)$ cùng phương với $(2;-2;1)$. Vì $\overrightarrow{IE}$ ngược hướng $\overrightarrow{IH}$ nên</p>$$\overrightarrow{IE}=(2k;-2k;k),\;k<0\Rightarrow E(1+2k;\,2-2k;\,2+k)$$<p>Lại do $IE=R=3$ nên $(2k)^2+(-2k)^2+k^2=9\Rightarrow k=-1$.</p><p>Suy ra $E(-1;4;1)$. Vậy $T=-1+4+1=4$.</p>`]]},
+{q:R`<p>Cho hàm số $y=\dfrac{-1+2x}{x+1}$ có đồ thị là $(C)$. Gọi $I$ là giao điểm của hai đường tiệm cận của đồ thị $(C)$. Lấy điểm $M(x_0,y_0)$, $(x_0\le0)$ là một điểm trên $(C)$ sao cho tiếp tuyến với $(C)$ tại $M$ cắt hai đường tiệm cận lần lượt tại $A,B$ thỏa mãn $AI^2+IB^2=24$. Hỏi có tất cả bao nhiêu điểm $M$ thỏa mãn đề bài?</p>`,g:()=>fig7(0),
+ a:[1],s:'1 điểm M',
+ l:[['Tiệm cận và đạo hàm',R`<p>Tập xác định $D=\mathbb R\setminus\{-1\}$. Đồ thị $(C)$ có tiệm cận đứng $x=-1$, tiệm cận ngang $y=2$, suy ra $I(-1;2)$.</p>$$y'=\frac3{(x+1)^2}$$`],
+ ['Phương trình tiếp tuyến tại M',R`$$d:\;y=\frac3{(x_0+1)^2}(x-x_0)+\frac{2x_0-1}{x_0+1}\qquad(x_0\le0,\;x_0\ne-1)$$`],
+ ['Giao điểm với hai tiệm cận',R`<p>Thay $x=-1$ được $A\left(-1;\dfrac{2x_0-4}{x_0+1}\right)$, suy ra $\overrightarrow{AI}=\left(0;\dfrac6{x_0+1}\right)$.</p><p>Thay $y=2$ được $B(2x_0+1;2)$, suy ra $\overrightarrow{BI}=(-2-2x_0;0)$.</p>`,()=>fig7(1)],
+ ['Giải điều kiện',R`$$\left(\frac6{x_0+1}\right)^2+(2x_0+2)^2=24$$$$\Leftrightarrow(x_0+1)^4-6(x_0+1)^2+9=0$$$$\Leftrightarrow\left[(x_0+1)^2-3\right]^2=0\Leftrightarrow(x_0+1)^2=3$$$$\Leftrightarrow\left[\begin{array}{ll}x_0=-1+\sqrt3>0&\text{(loại)}\\x_0=-1-\sqrt3<0&\text{(nhận)}\end{array}\right.$$<p>Vậy có <b>1 điểm</b> $M$ thỏa mãn đề bài.</p>`]]},
+{q:R`<p>Cho hai số thực $x,y$ thỏa mãn đồng thời $x^2+y^2\ge16$, $\log_{x^2+2y^2+1}\left(y^2+8x+1\right)\ge1$. Biết rằng tồn tại ít nhất một cặp số thực $(x;y)$ thỏa mãn $mx+3y+3m-12=0$. Hỏi có tất cả bao nhiêu giá trị nguyên của tham số $m$ thỏa mãn bài toán?</p>`,
+ a:[5],s:'5 giá trị',
+ l:[['Điều kiện thứ nhất',R`<p>$x^2+y^2\ge16$: điểm $(x;y)$ nằm trên hoặc phía ngoài đường tròn $(C_1):x^2+y^2=16$.</p>`],
+ ['Điều kiện thứ hai',R`<p>Vì $(x;y)=(0;0)$ không thỏa mãn đề bài nên cơ số $x^2+2y^2+1>1$. Khi đó</p>$$\log_{x^2+2y^2+1}(y^2+8x+1)\ge1$$$$\Leftrightarrow x^2+2y^2+1\le y^2+8x+1\Leftrightarrow x^2+y^2-8x\le0$$<p>Điểm $(x;y)$ nằm trong hoặc trên đường tròn $(C_2):x^2+y^2-8x=0$, có tâm $(4;0)$ và bán kính 4.</p>`],
+ ['Vẽ miền nghiệm',R`<p>Tập hợp các điểm $(x;y)$ là miền tô đậm. Hai đường tròn cắt nhau tại $A(2;2\sqrt3),\;B(2;-2\sqrt3)$.</p><p>Đường thẳng $\Delta:mx+3y+3m-12=0$ viết lại thành $m(x+3)+3(y-4)=0$, nên luôn đi qua $M(-3;4)$ và có hệ số góc $k_\Delta=-\dfrac m3$.</p>`,fig8],
+ ['Hai vị trí giới hạn của Δ',R`<p>$d_1$ đi qua $M$ và $B$: $\overrightarrow{MB}=(5;-2\sqrt3-4)$ nên $k_{d_1}=\dfrac{-2\sqrt3-4}5$.</p><p>$d_2$ là tiếp tuyến của $(C_2)$ đi qua $M$, tiếp xúc tại $C(4;4)$, nên $k_{d_2}=0$.</p>`],
+ ['Tìm m',R`<p>Để tồn tại ít nhất một cặp $(x;y)$, đường thẳng $\Delta$ phải nằm giữa $d_1$ và $d_2$:</p>$$k_{d_1}\le k_\Delta\le k_{d_2}\Leftrightarrow\frac{-2\sqrt3-4}5\le-\frac m3\le0$$$$\Leftrightarrow0\le m\le\frac{12+6\sqrt3}5\approx4{,}48$$<p>Do $m$ nguyên nên $m\in\{0;1;2;3;4\}$, có <b>5 giá trị</b>.</p>`]]},
+{q:R`<p>Cho hình chóp đều $S.ABC$ có cạnh đáy bằng $2$ và cạnh bên bằng $3$. Gọi $M$ là điểm thay đổi trên cạnh $AB$, $(P)$ là mặt phẳng đi qua $M$, đồng thời song song với $SA$ và $BC$, $(H)$ là thiết diện của hình chóp cắt bởi $(P)$. Khi $M$ di chuyển đến vị trí để $(H)$ là hình thoi thì $(P)$ chia khối chóp $S.ABC$ thành hai khối đa diện, tính thể tích $V$ của khối đa diện chứa đỉnh $A$.</p>`,g:()=>fig9(0),h:'Có thể ghi kết quả chính xác hoặc làm tròn đến hàng phần trăm',
+ a:[27*Math.sqrt(23)/125],e:.0045,s:R`$V=\dfrac{27\sqrt{23}}{125}\approx1{,}04$`,
+ l:[['Dựng thiết diện',R`<p>Trong $(SAB)$ vẽ $MD\parallel SA$ với $D\in SB$. Trong $(ABC)$ vẽ $ME\parallel BC$ với $E\in AC$. Trong $(SAC)$ vẽ $EF\parallel SA$ với $F\in SC$.</p><p>Thiết diện là hình bình hành $MDFE$, và là hình thoi khi $MD=ME$.</p>`,()=>fig9(1)],
+ ['Tìm vị trí của M',R`<p>Đặt $x=BM$. Theo định lí Ta-lét:</p>$$\frac{MD}{SA}=\frac{BM}{BA}\Rightarrow\frac{MD}3=\frac x2\Rightarrow MD=\frac{3x}2$$$$\frac{ME}{BC}=\frac{AM}{AB}\Rightarrow\frac{ME}2=\frac{2-x}2\Rightarrow ME=2-x$$$$MD=ME\Rightarrow\frac{3x}2=2-x\Rightarrow x=\frac45\Rightarrow\frac{BM}{BA}=\frac25$$`],
+ ['Dựng thêm lăng trụ',R`<p>Cần tính $V_{SAMDFE}$. Dựng lăng trụ $ABC.SGH$ như hình vẽ, gọi thể tích là $V_{LT}$. Trong $(SABG)$ gọi $P=MD\cap SG$; trong $(SACH)$ gọi $T=EF\cap SH$.</p><p>Vì $\dfrac{AM}{AB}=\dfrac35$ nên</p>$$\frac{V_{AME.SPT}}{V_{LT}}=\frac{S_{AME}}{S_{ABC}}=\left(\frac35\right)^2=\frac9{25}$$`,()=>fig9(2)],
+ ['Tỉ số thể tích trong lăng trụ AME.SPT',R`$$\frac{V_{SAMDFE}}{V_{AME.SPT}}=\frac13\left(\frac{AS}{AS}+\frac{MD}{MP}+\frac{EF}{ET}\right)=\frac13\left(1+\frac25+\frac25\right)=\frac35$$$$\Rightarrow V_{SAMDFE}=\frac35\cdot\frac9{25}V_{LT}=\frac{27}{125}V_{LT}$$<p>Mà $V_{LT}=3V_{S.ABC}$ nên $V_{SAMDFE}=\dfrac{81}{125}V_{S.ABC}$.</p>`],
+ ['Tính thể tích',R`<p>Chiều cao hình chóp đều kẻ từ $S$ đến trọng tâm đáy, cách mỗi đỉnh đáy $\dfrac{2\sqrt3}3$:</p>$$V_{S.ABC}=\frac13\cdot\frac{2^2\sqrt3}4\cdot\sqrt{3^2-\left(\frac{2\sqrt3}3\right)^2}=\frac{\sqrt{23}}3$$$$V=\frac{81}{125}\cdot\frac{\sqrt{23}}3=\frac{27\sqrt{23}}{125}\approx1{,}04$$`]]},
+{q:R`<p>Một loại xét nghiệm nhanh SARS-CoV-2 cho kết quả dương tính với $81{,}2\%$ các ca thực sự nhiễm virus và kết quả âm tính với $98{,}4\%$ các ca thực sự không nhiễm virus. Giả sử tỉ lệ người nhiễm virus SARS-CoV-2 trong cộng đồng là $2\%$. Một người trong cộng đồng đó làm xét nghiệm và nhận được kết quả dương tính. Xác suất người đó thực sự nhiễm virus là bao nhiêu?</p>`,h:'Làm tròn đến hàng phần nghìn, hoặc ghi dạng phần trăm có dấu %',
+ a:[.01624/.03192],e:.0015,s:R`$0{,}509$ (tức khoảng $50{,}9\%$)`,
+ l:[['Gọi biến cố',R`<p>$A$: "Người làm xét nghiệm có kết quả dương tính".<br>$B$: "Người làm xét nghiệm thực sự nhiễm virus".</p><p>Cần tính $P(B\mid A)$.</p>`],
+ ['Đọc dữ kiện từ đề',R`<p>$P(A\mid B)=81{,}2\%=0{,}812$.</p><p>$P(\overline A\mid\overline B)=98{,}4\%=0{,}984$, suy ra $P(A\mid\overline B)=1-0{,}984=0{,}016$.</p><p>$P(B)=2\%=0{,}02$ và $P(\overline B)=1-0{,}02=0{,}98$.</p>`,fig10],
+ ['Công thức xác suất toàn phần',R`$$P(A)=P(B)\cdot P(A\mid B)+P(\overline B)\cdot P(A\mid\overline B)$$$$=0{,}02\cdot0{,}812+0{,}98\cdot0{,}016=0{,}03192$$`],
+ ['Công thức Bayes',R`$$P(B\mid A)=\frac{P(B)\cdot P(A\mid B)}{P(A)}=\frac{0{,}02\cdot0{,}812}{0{,}03192}\approx0{,}509$$`]]}
+];
+
+/* ===== ĐỌC ĐÁP ÁN ===== */
+const num=str=>{let s=str.split(/[=≈]/).pop().toLowerCase().replace(/sqrt|căn/g,'√').replace(/\s*(giá trị|điểm|km|\bm\b)\s*$/g,'').replace(/(\d),(\d)/g,'$1.$2').replace(/[−–]/g,'-').replace(/[×·]/g,'*').replace(/:/g,'/').replace(/\s/g,''),i=0;
+  const E=()=>{let v=M();while(/[+-]/.test(s[i]||''))v=s[i++]=='+'?v+M():v-M();return v};
+  const M=()=>{let v=F();while(s[i]&&/[*\/√(]/.test(s[i]))v=s[i]=='*'?(i++,v*F()):s[i]=='/'?(i++,v/Fm()):v*F();return v};
+  const Fm=()=>F();
+  const F=()=>{let v;if(s[i]=='-'){i++;return -F()}if(s[i]=='√'){i++;return Math.sqrt(F())}if(s[i]=='('){i++;v=E();if(s[i++]!=')')return NaN}else{const m=/^\d+(\.\d+)?/.exec(s.slice(i));if(!m)return NaN;i+=m[0].length;v=+m[0]}if(s[i]=='%'){i++;v/=100}return v};
+  if(!s)return NaN;const v=E();return i==s.length&&isFinite(v)?v:NaN};
+const parse=t=>{let p=t.split(/;|\n|,\s+|\s+(?:và|hoặc)\s+/).map(x=>x.trim()).filter(Boolean);if(p.length==1&&p[0].split(',').length>1&&p[0].split(',').every(x=>x.includes('/')))p=p[0].split(',');return p.map(num)};
+const right=(k,t)=>{const v=parse(t||''),q=Q[k],e=q.e||1e-6;return v.length>0&&v.every(x=>q.a.some(a=>Math.abs(a-x)<=e))&&q.a.every(a=>v.some(x=>Math.abs(a-x)<=e))};
+const vn=v=>String(+v.toFixed(4)).replace('.',',').replace('-','−');
+
+/* ===== HỘP QUÀ VÀ ĐỒ CHƠI ===== */
+const C=[['#e02c3f','#fff'],['#1b55c9','#ff8fb3'],['#fff','#e02c3f'],['#7a2fb5','#ffd84d'],['#128a7e','#fff'],['#ff7a1a','#1b55c9'],['#ff8fb3','#7a2fb5'],['#1f9d57','#ffd84d'],['#35103a','#ff7a1a'],['#4cb4f0','#e02c3f']];
+const eye='<circle cx="50" cy="30" r="2.6" fill="#35103a"/><circle cx="70" cy="30" r="2.6" fill="#35103a"/>';
+const TOY=[['Gấu bông','<g fill="#a5602c"><circle cx="42" cy="14" r="9"/><circle cx="78" cy="14" r="9"/><circle cx="60" cy="30" r="24"/><rect x="42" y="48" width="36" height="26" rx="12"/></g><ellipse cx="60" cy="37" rx="10" ry="7.5" fill="#f3cf9f"/><circle cx="60" cy="34" r="3" fill="#35103a"/>'+eye],
+['Tên lửa','<path d="M60 0C76 14 78 34 74 60H46C42 34 44 14 60 0Z" fill="#fff" stroke="#35103a" stroke-width="2"/><path d="M60 0c6 5 10 11 12 17H48C50 11 54 5 60 0Z" fill="#e02c3f"/><circle cx="60" cy="32" r="8" fill="#4cb4f0" stroke="#35103a" stroke-width="2"/><path d="M46 44 32 66H46ZM74 44l14 22H74Z" fill="#e02c3f"/>'],
+['Vịt cao su','<circle cx="60" cy="24" r="21" fill="#ffe14d" stroke="#b77900" stroke-width="2"/><ellipse cx="60" cy="58" rx="33" ry="18" fill="#ffe14d" stroke="#b77900" stroke-width="2"/><path d="M48 34h24l-12 10Z" fill="#ff7a1a"/>'+eye],
+['Người máy','<path d="M60 10V0" stroke="#35103a" stroke-width="3"/><circle cx="60" cy="2" r="4" fill="#e02c3f"/><rect x="36" y="10" width="48" height="36" rx="8" fill="#9fb4c9" stroke="#35103a" stroke-width="2"/><circle cx="50" cy="26" r="6" fill="#fff"/><circle cx="70" cy="26" r="6" fill="#fff"/><circle cx="50" cy="26" r="2.6"/><circle cx="70" cy="26" r="2.6"/><path d="M50 38h20" stroke="#35103a" stroke-width="3"/><rect x="42" y="48" width="36" height="24" fill="#6d86a0"/>'],
+['Bóng đá','<circle cx="60" cy="34" r="30" fill="#fff" stroke="#35103a" stroke-width="2.5"/><path d="m60 22 12 9-5 14H53l-5-14Z" fill="#35103a"/><path d="M60 22V5M72 31l16-7M67 45l10 14M53 45 43 59M48 31l-16-7" stroke="#35103a" stroke-width="2.5"/>'],
+['Mèo thần tài','<path d="M38 26 38 2 54 12ZM82 26V2L66 12Z" fill="#fff" stroke="#35103a" stroke-width="2"/><circle cx="60" cy="30" r="24" fill="#fff" stroke="#35103a" stroke-width="2"/><rect x="42" y="52" width="36" height="22" rx="8" fill="#fff" stroke="#35103a" stroke-width="2"/><rect x="42" y="50" width="36" height="7" rx="3" fill="#e02c3f"/><circle cx="60" cy="60" r="5" fill="#ffd84d" stroke="#35103a"/><path d="M55 38q5 5 10 0" fill="none" stroke="#35103a" stroke-width="2"/>'+eye],
+['Vương miện','<path d="M30 60V16l16 18L60 8l14 26 16-18v44Z" fill="#ffd84d" stroke="#a06a00" stroke-width="2.5"/><circle cx="60" cy="48" r="6" fill="#e02c3f"/><circle cx="42" cy="48" r="4" fill="#1b55c9"/><circle cx="78" cy="48" r="4" fill="#1b55c9"/>'],
+['Con diều','<path d="M60 0 88 30 60 68 32 30Z" fill="#4cb4f0" stroke="#35103a" stroke-width="2"/><path d="M60 0V68L32 30Z" fill="#e02c3f"/><path d="M60 0V68M32 30H88" stroke="#35103a" stroke-width="2"/>'],
+['Ngôi sao','<path d="m60 0 10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3Z" fill="#ffd84d" stroke="#a06a00" stroke-width="2.5"/>'+eye],
+['Chim cánh cụt','<ellipse cx="60" cy="38" rx="25" ry="36" fill="#35103a"/><ellipse cx="60" cy="46" rx="16" ry="26" fill="#fff"/><circle cx="51" cy="24" r="6" fill="#fff"/><circle cx="69" cy="24" r="6" fill="#fff"/><circle cx="52" cy="25" r="2.6"/><circle cx="68" cy="25" r="2.6"/><path d="M53 32h14l-7 8Z" fill="#ff7a1a"/>']];
+const gift=i=>{const[a,b]=C[i];return `<svg viewBox="0 -8 120 146" aria-hidden="true"><g class="toy">${TOY[i][1]}</g><rect x="14" y="60" width="92" height="76" rx="5" fill="${a}"/><rect x="50" y="60" width="20" height="76" fill="${b}"/><rect x="14" y="60" width="92" height="9" fill="#0003"/><g class="lid"><path d="M58 42C38 44 26 30 36 22s22 6 24 20c2-14 14-28 24-20s-2 22-22 20Z" fill="${b}" stroke="#0004" stroke-width="2"/><rect x="8" y="42" width="104" height="22" rx="5" fill="${a}" stroke="#0002"/><rect x="50" y="42" width="20" height="22" fill="${b}"/></g></svg>`};
+$('hero').innerHTML=`<svg viewBox="0 0 480 470">${[[5,20,255,190],[2,255,240,205],[0,120,40,250]].map(([i,x,y,w],n)=>gift(i).replace('<svg',`<svg class="${n==2?'open':''}" overflow="visible" x="${x}" y="${y}" width="${w}" height="${w*1.2}"`)).join('')}</svg>`;
+
+/* ===== TRÒ CHƠI ===== */
+const KEY='hop-qua-hsg12-so1',LEN=120*60e3;let S,cur=-1,ref;
+const fresh=()=>({who:'',order:null,end:0,ans:{},skip:{},draft:{},open:{},fin:0});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const done=k=>k in S.ans||!!S.skip[k],count=()=>Q.filter((_,k)=>done(k)).length;
+const show=v=>{for(const i of['start','game','res'])$(i).hidden=i!=v};
+const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),p=n=>String(n).padStart(2,'0');return(s>=3600?Math.floor(s/3600)+':':'')+p(Math.floor(s/60)%60)+':'+p(s%60)};
+const tick=()=>{if(!S.end||S.fin)return;const l=S.end-Date.now();document.querySelectorAll('.clock').forEach(c=>{c.textContent=fmt(l);c.classList.toggle('late',l<6e5)});if(l<=0)finish(true)};
+const draw=()=>{$('shelf').innerHTML=S.order.map((k,i)=>{const o=S.open[i],st=!o?['','Chưa mở']:k in S.ans?['done','Đã lưu đáp án']:S.skip[k]?['','Để trống']:['mid','Chưa trả lời'];return `<button class="box ${o?'open':''}" id="box${i}" data-i="${i}">${gift(i)}<span class="plank"></span><b>${o?'Câu '+(k+1):'Hộp '+(i+1)}</b><small class="${st[0]}">${st[1]}</small></button>`}).join('');upd()};
+const upd=()=>{const n=count();$('prog').textContent=`Đã xong ${n}/10 câu`;$('send').disabled=n<10;$('rand').hidden=Object.keys(S.open).length>9;$('tip').textContent=n<10?`Còn ${10-n} câu nữa mới được nộp bài và xem lời giải.`:'Em đã xong cả 10 câu. Có thể mở lại hộp để sửa, hoặc nộp bài.'};
+const openBox=i=>{const el=$('box'+i),was=S.open[i];S.open[i]=1;save();el.classList.add('open');setTimeout(()=>{if(!S.fin)ask(i)},was||matchMedia('(prefers-reduced-motion:reduce)').matches?0:850)};
+const ask=i=>{if($('dlg').open)return;const k=cur=S.order[i],q=Q[k];ref=i;$('dt').textContent=`Câu ${k+1} (2 điểm)`;$('dq').innerHTML=tx(q.q)+(q.g?q.g():'')+(q.h?`<p><b>Cách ghi:</b> ${q.h}.</p>`:'');$('ans').value=S.draft[k]??S.ans[k]??'';read();$('dlg').showModal();$('dq').scrollTop=0;$('ans').focus({preventScroll:true})};
+const read=()=>{const t=$('ans').value.trim(),v=parse(t);$('msg').className='';$('msg').textContent=!t?'Ví dụ cách ghi: 3/4 hoặc 0,75 hoặc 2√3':v.some(isNaN)?'':/[\/√%*+;:]/.test(t)?'Máy đọc là: '+v.map(vn).join(' ; '):''};
+const close=()=>{$('dlg').close()};
+$('dlg').addEventListener('close',()=>{cur=-1;if(S.fin)return;draw();$('box'+ref)?.focus({preventScroll:true})});
+$('shelf').onclick=e=>{const b=e.target.closest('.box');if(b)openBox(+b.dataset.i)};
+$('rand').onclick=()=>{const r=S.order.map((_,i)=>i).filter(i=>!S.open[i]);if(r.length){const i=r[Math.floor(Math.random()*r.length)];$('box'+i).scrollIntoView({block:'nearest'});openBox(i)}};
+$('ans').oninput=()=>{S.draft[cur]=$('ans').value;save();read()};
+document.querySelectorAll('.k').forEach(b=>b.onclick=()=>{const a=$('ans');a.setRangeText(b.dataset.k,a.selectionStart,a.selectionEnd,'end');a.focus();a.oninput()});
+$('fAns').onsubmit=e=>{e.preventDefault();const t=$('ans').value.trim();if(!t||parse(t).length<1||parse(t).some(isNaN)){$('msg').className='bad';$('msg').textContent=t?'Máy chưa đọc được đáp án này. Em chỉ ghi số, phân số hoặc căn, ví dụ 3/4 hoặc 2√3.':'Em chưa ghi đáp án.';return}S.ans[cur]=t;delete S.skip[cur];delete S.draft[cur];save();close()};
+$('skip').onclick=()=>{S.skip[cur]=1;delete S.ans[cur];delete S.draft[cur];save();close()};
+$('shut').onclick=close;
+const sure=(t,p,y,f)=>{$('askT').textContent=t;$('askP').textContent=p;$('askY').textContent=y;$('askY').onclick=()=>{$('ask').close();f()};$('ask').showModal()};
+$('askN').onclick=()=>$('ask').close();
+$('send').onclick=()=>{const b=Object.keys(S.skip).length;sure('Nộp bài?',(b?`Em đang để trống ${b} câu. `:'')+'Sau khi nộp sẽ không sửa được đáp án nữa.','Nộp bài',()=>finish(false))};
+$('fStart').onsubmit=e=>{e.preventDefault();S=fresh();S.who=$('who').value.trim();S.order=Q.map((_,i)=>i);for(let i=9;i;i--){const j=Math.floor(Math.random()*(i+1));[S.order[i],S.order[j]]=[S.order[j],S.order[i]]}S.end=Date.now()+LEN;save();show('game');draw();tick();scrollTo(0,0)};
+$('again').onclick=()=>sure('Chơi lại từ đầu?','Kết quả lần này sẽ bị xóa và các hộp quà được xáo lại.','Chơi lại',()=>{S=fresh();save();$('sols').innerHTML='';show('start');scrollTo(0,0)});
+const finish=late=>{if(S.fin||(!late&&count()<10))return;
+  // Hết giờ: đáp án đang ghi dở mà đọc được thì vẫn tính
+  if(late)for(const k in S.draft)if(S.draft[k].trim()&&!parse(S.draft[k]).some(isNaN)){S.ans[k]=S.draft[k].trim();delete S.skip[k]}
+  S.fin=Math.min(Date.now(),S.end);S.late=late;save();if($('dlg').open)$('dlg').close();if($('ask').open)$('ask').close();result();scrollTo(0,0)};
+const result=()=>{const ok=Q.map((_,k)=>right(k,S.ans[k])),n=ok.filter(Boolean).length,u=Math.max(1,Math.round((S.fin-S.end+LEN)/6e4));
+  $('score').innerHTML=`${n*2}<small>/20</small>`;
+  $('rT').textContent=(S.who?S.who+', ':'')+(n==10?'em mở trúng trọn bộ quà!':n>=7?'em làm rất tốt!':n>=4?'em đã nắm được nhiều dạng bài!':'xem kỹ lời giải rồi thử lại nhé!');if(!S.who)$('rT').textContent=$('rT').textContent.replace(/^./,c=>c.toUpperCase());
+  $('rP').textContent=`Đúng ${n}/10 câu, làm trong ${u} phút${S.late?' (hết giờ, bài tự nộp)':''}. Lời giải chi tiết của từng câu ở bên dưới.`;
+  const st=k=>ok[k]?['y','Đúng, +2 điểm']:k in S.ans?['n','Sai, 0 điểm']:['n','Để trống, 0 điểm'];
+  $('chips').innerHTML=Q.map((_,k)=>`<a href="#cau-${k+1}">Câu ${k+1}<span class="${st(k)[0]}">${st(k)[1]}</span></a>`).join('');
+  $('sols').innerHTML=Q.map((q,k)=>`<section class="sol" id="cau-${k+1}"><h2>Câu ${k+1} <small class="${st(k)[0]}" style="font-size:19px">${st(k)[1]}</small></h2><div class="in">${tx(q.q)}${q.g?q.g():''}<div class="cmp"><div><span>Đáp án của em</span><b class="${st(k)[0]}">${k in S.ans?esc(S.ans[k]):'(để trống)'}</b></div><div><span>Đáp số đúng</span><b>${tx(q.s)}</b></div></div><ol class="steps">${q.l.map(([t,h,g])=>`<li><h3>${t}</h3><div>${tx(h)}${g?g():''}</div></li>`).join('')}</ol><div class="fin">Đáp số: ${tx(q.s)}</div></div></section>`).join('');
+  show('res')};
+setInterval(tick,500);
+const boot=d=>{let s=d&&d.order?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
+  S=s&&s.order?.length==10?Object.assign(fresh(),s):fresh();if(S.fin)result();else if(S.order){show('game');draw();tick()}};
+const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(boot):boot(h?.data);
+}
+</script>
+</body>
+</html>
